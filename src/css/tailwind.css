@@ -143,12 +143,6 @@ body,
   font-family: var(--font-inter);
 }
 
-/* header */
-
-.page-home .site-header {
-  @apply fixed z-10 w-full;
-}
-
 /* Navigation */
 
 .site-nav {
