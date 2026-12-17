@@ -22,7 +22,7 @@
 #}
 {% macro sectionNav(sectionPages, accentColor, sectionLabel, currentPath, currentPageLabel, iconPaths, iconId) %}
   {# ── Mobile: sticky section strip ──────────────────────────── #}
-  <div class="lg:hidden sticky top-16 z-30 bg-white border-b border-gray-200">
+  <div class="lg:hidden sticky top-18 z-30 bg-white border-b border-gray-200">
     <button
       type="button"
       class="w-full flex items-center justify-between px-4 py-3 text-left"
@@ -73,7 +73,7 @@
       class="lg:flex">
       {# Desktop sidebar #}
       <aside class="hidden lg:block w-52 xl:w-60 shrink-0 bg-[#f5f8fc] rounded-t-2xl" aria-label="{{ sectionLabel }} section navigation">
-        <div class="sticky top-15 max-h-[calc(100vh-60px)] overflow-y-auto pt-10 pb-16 px-4">
+        <div class="sticky top-18 max-h-[calc(100vh-4.5rem)] overflow-y-auto pt-10 pb-16 px-4">
           <div class="flex items-center gap-2 px-3 mb-4">
             {% if iconPaths or iconId %}
               <div
