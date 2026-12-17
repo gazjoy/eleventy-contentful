@@ -42,6 +42,15 @@ module.exports = [
   },
 
   {
+    files: ["src/js/**/*.js"],
+    languageOptions: {
+      globals: {
+        document: "readonly",
+      },
+    },
+  },
+
+  {
     // ignore generated output and config files
     ignores: ["_site/**", "node_modules/**"],
   },

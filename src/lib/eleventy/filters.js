@@ -38,7 +38,9 @@ const addFilters = (eleventyConfig) => {
   // See https://moment.github.io/luxon/#/formatting?id=table-of-tokens
   // Note: written outside safeFilter because safeFilter does not forward extra arguments.
   const luxonFormatFilter = (value, format) => {
-    if (!value) return "";
+    if (!value) {
+      return "";
+    }
     try {
       return value.toFormat(format);
     } catch (error) {
