@@ -18,8 +18,9 @@
   - currentPath:       current page URL — pass Eleventy's page.url
   - currentPageLabel:  display name of the current page for the mobile breadcrumb
   - iconPaths:         (optional) array of SVG path `d` strings for the section icon
+  - iconId:            (optional) sprite icon ID without the "icon-" prefix, used instead of iconPaths
 #}
-{% macro sectionNav(sectionPages, accentColor, sectionLabel, currentPath, currentPageLabel, iconPaths) %}
+{% macro sectionNav(sectionPages, accentColor, sectionLabel, currentPath, currentPageLabel, iconPaths, iconId) %}
   {# ── Mobile: sticky section strip ──────────────────────────── #}
   <div class="lg:hidden sticky top-16 z-30 bg-white border-b border-gray-200">
     <button
@@ -74,7 +75,7 @@
       <aside class="hidden lg:block w-52 xl:w-60 shrink-0 bg-[#f5f8fc] rounded-t-2xl" aria-label="{{ sectionLabel }} section navigation">
         <div class="sticky top-15 max-h-[calc(100vh-60px)] overflow-y-auto pt-10 pb-16 px-4">
           <div class="flex items-center gap-2 px-3 mb-4">
-            {% if iconPaths %}
+            {% if iconPaths or iconId %}
               <div
                 class="w-6 h-6 rounded-lg flex items-center justify-center shrink-0"
                 style="background-color: {{ accentColor }}18;">
@@ -89,9 +90,13 @@
                   stroke-linejoin="round"
                   style="color: {{ accentColor }};"
                   aria-hidden="true">
-                  {% for path in iconPaths %}
-                    <path d="{{ path }}"/>
-                  {% endfor %}
+                  {% if iconId %}
+                    <use href="#icon-{{ iconId }}"/>
+                  {% else %}
+                    {% for path in iconPaths %}
+                      <path d="{{ path }}"/>
+                    {% endfor %}
+                  {% endif %}
                 </svg>
               </div>
             {% endif %}

@@ -6,7 +6,8 @@
   Parameters (set before including):
     heroSectionLabel  — e.g. "Our Club", "Learn", "Compete" (required)
     heroAccentColor   — hex color e.g. "#db2777" (required)
-    heroSvgPaths      — array of SVG path `d` attribute strings for the section icon (required)
+    heroSvgPaths      — array of SVG path `d` attribute strings for the section icon
+    heroSvgId         — sprite icon ID (without the "icon-" prefix), used instead of heroSvgPaths
     heroTitle         — page title (required)
     heroSubtitle      — optional subtitle text
     heroExtra         — optional HTML string rendered between subtitle and wave (e.g. trust badge pill)
@@ -47,9 +48,13 @@
           stroke-linejoin="round"
           style="color: {{ heroAccentColor }};"
           aria-hidden="true">
-          {% for path in heroSvgPaths %}
-            <path d="{{ path }}"/>
-          {% endfor %}
+          {% if heroSvgId %}
+            <use href="#icon-{{ heroSvgId }}"/>
+          {% else %}
+            {% for path in heroSvgPaths %}
+              <path d="{{ path }}"/>
+            {% endfor %}
+          {% endif %}
         </svg>
       </div>
       <h1 class="text-white mb-0" style="font-size: clamp(1.8rem, 4vw, 2.8rem); line-height: 1.1;">
